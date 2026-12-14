@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiSettings, FiBell, FiLock, FiUser, FiToggleLeft, FiToggleRight, FiCheck } from 'react-icons/fi';
+import { FiSettings, FiBell, FiLock, FiUser, FiToggleLeft, FiToggleRight, FiCheck, FiEdit2, FiX } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
@@ -18,8 +18,17 @@ interface SettingsState {
 
 const SettingsPage: React.FC = () => {
   const { isDark, toggleTheme } = useTheme();
-  const { user, logout } = useAuth();
+  const { user, logout, updateProfile } = useAuth();
   const [activeTab, setActiveTab] = useState('general');
+  const [isEditingProfile, setIsEditingProfile] = useState(false);
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [profileForm, setProfileForm] = useState({
+    name: user?.name || '',
+    email: user?.email || '',
+    department: user?.department || '',
+    position: user?.position || '',
+  });
+  const [profileError, setProfileError] = useState('');
   const [settings, setSettings] = useState<SettingsState>({
     emailNotifications: true,
     pushNotifications: true,
@@ -58,6 +67,56 @@ const SettingsPage: React.FC = () => {
     logout();
     toast.success('Logged out successfully');
   };
+
+  const openEditProfile = () => {
+    setProfileForm({
+      name: user?.name || '',
+      email: user?.email || '',
+      department: user?.department || 'Engineering',
+      position: user?.position || '',
+    });
+    setProfileError('');
+    setIsEditingProfile(true);
+  };
+
+  const handleSaveProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!profileForm.name.trim()) {
+      setProfileError('Name is required.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profileForm.email.trim())) {
+      setProfileError('Please enter a valid email address.');
+      return;
+    }
+    setProfileError('');
+    setSavingProfile(true);
+    try {
+      const ok = await updateProfile(profileForm);
+      if (ok) {
+        toast.success('Profile updated successfully!');
+        setIsEditingProfile(false);
+      } else {
+        toast.error('Unable to update profile.');
+      }
+    } finally {
+      setSavingProfile(false);
+    }
+  };
+
+  const departmentOptions = [
+    'Engineering',
+    'Human Resources',
+    'Sales',
+    'Finance',
+    'Customer Support',
+    'Marketing',
+    'Operations',
+    'General',
+  ];
+  if (profileForm.department && !departmentOptions.includes(profileForm.department)) {
+    departmentOptions.push(profileForm.department);
+  }
 
   const sections = [
     { id: 'general', label: 'General', icon: FiSettings },
@@ -297,30 +356,117 @@ const SettingsPage: React.FC = () => {
           {activeTab === 'account' && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
               <div className="card" style={{ padding: 24 }}>
-                <h3 style={{ fontWeight: 700, fontSize: '1rem', marginBottom: 20 }}>Account Information</h3>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 20 }}>
-                  <div>
-                    <p style={{ fontSize: '.85rem', color: 'var(--text-muted)', margin: 0 }}>Name</p>
-                    <p style={{ fontWeight: 500, color: 'var(--text-primary)', margin: '4px 0 0 0' }}>{user?.name}</p>
-                  </div>
-                  <div>
-                    <p style={{ fontSize: '.85rem', color: 'var(--text-muted)', margin: 0 }}>Email</p>
-                    <p style={{ fontWeight: 500, color: 'var(--text-primary)', margin: '4px 0 0 0' }}>{user?.email}</p>
-                  </div>
-                  <div>
-                    <p style={{ fontSize: '.85rem', color: 'var(--text-muted)', margin: 0 }}>Role</p>
-                    <p style={{ fontWeight: 500, color: 'var(--text-primary)', margin: '4px 0 0 0' }}>{user?.role}</p>
-                  </div>
-                  <div>
-                    <p style={{ fontSize: '.85rem', color: 'var(--text-muted)', margin: 0 }}>Department</p>
-                    <p style={{ fontWeight: 500, color: 'var(--text-primary)', margin: '4px 0 0 0' }}>{user?.department}</p>
-                  </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+                  <h3 style={{ fontWeight: 700, fontSize: '1rem', margin: 0 }}>Account Information</h3>
+                  {!isEditingProfile && (
+                    <button
+                      type="button"
+                      className="btn btn-outline"
+                      onClick={openEditProfile}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                    >
+                      <FiEdit2 size={14} /> Edit Profile
+                    </button>
+                  )}
                 </div>
 
-                <button className="btn btn-outline" style={{ justifyContent: 'flex-start' }}>
-                  Edit Profile
-                </button>
+                {!isEditingProfile ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    <div>
+                      <p style={{ fontSize: '.85rem', color: 'var(--text-muted)', margin: 0 }}>Name</p>
+                      <p style={{ fontWeight: 500, color: 'var(--text-primary)', margin: '4px 0 0 0' }}>{user?.name}</p>
+                    </div>
+                    <div>
+                      <p style={{ fontSize: '.85rem', color: 'var(--text-muted)', margin: 0 }}>Email</p>
+                      <p style={{ fontWeight: 500, color: 'var(--text-primary)', margin: '4px 0 0 0' }}>{user?.email}</p>
+                    </div>
+                    <div>
+                      <p style={{ fontSize: '.85rem', color: 'var(--text-muted)', margin: 0 }}>Role</p>
+                      <p style={{ fontWeight: 500, color: 'var(--text-primary)', margin: '4px 0 0 0' }}>{user?.role}</p>
+                    </div>
+                    <div>
+                      <p style={{ fontSize: '.85rem', color: 'var(--text-muted)', margin: 0 }}>Department</p>
+                      <p style={{ fontWeight: 500, color: 'var(--text-primary)', margin: '4px 0 0 0' }}>{user?.department}</p>
+                    </div>
+                    <div>
+                      <p style={{ fontSize: '.85rem', color: 'var(--text-muted)', margin: 0 }}>Position</p>
+                      <p style={{ fontWeight: 500, color: 'var(--text-primary)', margin: '4px 0 0 0' }}>{user?.position}</p>
+                    </div>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSaveProfile} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                    <div>
+                      <label className="form-label" htmlFor="profile-name">Full Name</label>
+                      <input
+                        id="profile-name"
+                        type="text"
+                        className="form-input"
+                        value={profileForm.name}
+                        onChange={e => setProfileForm(prev => ({ ...prev, name: e.target.value }))}
+                        placeholder="Enter full name"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="form-label" htmlFor="profile-email">Email Address</label>
+                      <input
+                        id="profile-email"
+                        type="email"
+                        className="form-input"
+                        value={profileForm.email}
+                        onChange={e => setProfileForm(prev => ({ ...prev, email: e.target.value }))}
+                        placeholder="Enter email address"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="form-label" htmlFor="profile-department">Department</label>
+                      <select
+                        id="profile-department"
+                        className="form-input"
+                        value={profileForm.department}
+                        onChange={e => setProfileForm(prev => ({ ...prev, department: e.target.value }))}
+                      >
+                        {departmentOptions.map(dept => (
+                          <option key={dept} value={dept}>{dept}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="form-label" htmlFor="profile-position">Position</label>
+                      <input
+                        id="profile-position"
+                        type="text"
+                        className="form-input"
+                        value={profileForm.position}
+                        onChange={e => setProfileForm(prev => ({ ...prev, position: e.target.value }))}
+                        placeholder="Enter position"
+                      />
+                    </div>
+                    {profileError && (
+                      <p className="form-error" style={{ margin: 0 }}>{profileError}</p>
+                    )}
+                    <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
+                      <button
+                        type="submit"
+                        className="btn btn-primary"
+                        disabled={savingProfile}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                      >
+                        <FiCheck size={15} /> {savingProfile ? 'Saving...' : 'Save Profile'}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-outline"
+                        onClick={() => setIsEditingProfile(false)}
+                        disabled={savingProfile}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                      >
+                        <FiX size={15} /> Cancel
+                      </button>
+                    </div>
+                  </form>
+                )}
               </div>
 
               <div className="card" style={{ padding: 24, background: '#fee2e2', borderLeft: '4px solid #ef4444' }}>

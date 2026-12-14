@@ -41,7 +41,7 @@ export const mockTrainingPrograms: TrainingProgram[] = [
 export const mockEmployeeTraining: EmployeeTraining[] = [
   { employeeId: 'EMP001', employeeName: 'Adaeze Okonkwo', department: 'Engineering', program: 'Advanced JavaScript & TypeScript', category: 'Technical', completionDate: '2025-04-28', quizScore: 95, certified: true, hoursCompleted: 40 },
   { employeeId: 'EMP001', employeeName: 'Adaeze Okonkwo', department: 'Engineering', program: 'GDPR & Data Privacy Compliance', category: 'Compliance', completionDate: '2025-05-14', quizScore: 92, certified: true, hoursCompleted: 8 },
-  { employeeId: 'EMP002', employeeName: 'Chukwuemeka Nwosu', department: 'Engineering', program: 'Leadership & Team Management', category: 'Leadership', completionDate: '2025-05-29', quizScore: 88, certified: true, hoursCompleted: 24 },
+  { employeeId: 'EMP002', employeeName: 'Bashar Attahiru', department: 'Engineering', program: 'Leadership & Team Management', category: 'Leadership', completionDate: '2025-05-29', quizScore: 88, certified: true, hoursCompleted: 24 },
   { employeeId: 'EMP003', employeeName: 'Fatima Al-Amin', department: 'Human Resources', program: 'Communication & Presentation Skills', category: 'Soft Skills', completionDate: '2025-06-18', quizScore: 91, certified: false, hoursCompleted: 16 },
   { employeeId: 'EMP004', employeeName: 'Babatunde Adeleke', department: 'Sales', program: 'Sales Excellence & CRM', category: 'Technical', completionDate: '', quizScore: 0, certified: false, hoursCompleted: 10 },
   { employeeId: 'EMP005', employeeName: 'Ngozi Eze', department: 'Sales', program: 'Leadership & Team Management', category: 'Leadership', completionDate: '2025-05-30', quizScore: 85, certified: true, hoursCompleted: 24 },

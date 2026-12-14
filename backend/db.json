@@ -2,11 +2,11 @@
   "users": {
     "admin@hrms.ng": {
       "id": "U001",
-      "name": "Chukwuemeka Nwosu",
+      "name": "Bashar Attahiru",
       "email": "admin@hrms.ng",
       "role": "Administrator",
       "department": "Engineering",
-      "avatar": "CN",
+      "avatar": "BA",
       "position": "System Administrator"
     },
     "hr@hrms.ng": {
@@ -45,12 +45,12 @@
       "experience": 5,
       "trainingCompleted": 8,
       "location": "Lagos",
-      "manager": "Emeka Nwosu"
+      "manager": "Bashar Attahiru"
     },
     {
       "id": "EMP002",
-      "name": "Chukwuemeka Nwosu",
-      "email": "emeka.nwosu@company.ng",
+      "name": "Bashar Attahiru",
+      "email": "bashar.attahiru@company.ng",
       "phone": "+234 803 456 7890",
       "department": "Engineering",
       "position": "Engineering Manager",
@@ -59,7 +59,7 @@
       "hireDate": "2019-07-01",
       "salary": 580000,
       "performanceScore": 88,
-      "avatar": "CN",
+      "avatar": "BA",
       "experience": 8,
       "trainingCompleted": 12,
       "location": "Lagos",
@@ -243,7 +243,7 @@
       "experience": 1,
       "trainingCompleted": 2,
       "location": "Abuja",
-      "manager": "Chukwuemeka Nwosu"
+      "manager": "Bashar Attahiru"
     },
     {
       "id": "EMP013",
@@ -315,7 +315,7 @@
       "experience": 6,
       "trainingCompleted": 10,
       "location": "Lagos",
-      "manager": "Chukwuemeka Nwosu"
+      "manager": "Bashar Attahiru"
     },
     {
       "id": "EMP017",
@@ -395,7 +395,7 @@
       "id": "DEPT001",
       "name": "Engineering",
       "code": "ENG",
-      "headOfDept": "Chukwuemeka Nwosu",
+      "headOfDept": "Bashar Attahiru",
       "employeeCount": 5,
       "budget": 5000000,
       "budgetUsed": 3800000,
@@ -512,7 +512,7 @@
     {
       "id": "ATT002",
       "employeeId": "EMP002",
-      "employeeName": "Chukwuemeka Nwosu",
+      "employeeName": "Bashar Attahiru",
       "department": "Engineering",
       "date": "2026-07-06",
       "checkIn": "07:55",
@@ -619,7 +619,7 @@
       "department": "Engineering",
       "reviewPeriod": "Q2 2025",
       "reviewDate": "2025-06-30",
-      "reviewedBy": "Chukwuemeka Nwosu",
+      "reviewedBy": "Bashar Attahiru",
       "productivity": 95,
       "teamwork": 90,
       "leadership": 88,
@@ -634,7 +634,7 @@
     {
       "id": "PR002",
       "employeeId": "EMP002",
-      "employeeName": "Chukwuemeka Nwosu",
+      "employeeName": "Bashar Attahiru",
       "department": "Engineering",
       "reviewPeriod": "Q2 2025",
       "reviewDate": "2025-06-28",

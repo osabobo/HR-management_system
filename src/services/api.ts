@@ -68,6 +68,7 @@ export const authService = {
   register: (name: string, email: string, password: string, role: string) => apiClient.post('/auth/register', { name, email, password, role }),
   logout: () => apiClient.post('/auth/logout'),
   me: () => apiClient.get('/auth/me'),
+  updateProfile: (data: object) => apiClient.put('/auth/profile', data),
 };
 
 // ─── Analytics Services ───────────────────────────────────

@@ -134,6 +134,51 @@ def me():
             
     return jsonify({"error": "User session not found"}), 404
 
+@app.route('/api/auth/profile', methods=['PUT'])
+def update_profile():
+    try:
+        data = request.get_json() or {}
+        auth_header = request.headers.get("Authorization", "")
+        token_id = auth_header.split(" ")[1] if auth_header.startswith("Bearer ") else data.get("id")
+        if not token_id:
+            return jsonify({"error": "Unauthorized"}), 401
+
+        users = db.data.get("users", {})
+        target_key = None
+        target_user = None
+        for email_key, u in users.items():
+            if u.get("id") == token_id:
+                target_key = email_key
+                target_user = u
+                break
+
+        if not target_user:
+            return jsonify({"error": "User session not found"}), 404
+
+        new_name = (data.get("name") or target_user.get("name", "")).strip()
+        new_email = (data.get("email") or target_user.get("email", "")).strip()
+        new_dept = (data.get("department") or target_user.get("department", "")).strip()
+        new_pos = (data.get("position") or target_user.get("position", "")).strip()
+
+        if not new_name or not new_email:
+            return jsonify({"error": "Name and email are required"}), 400
+
+        avatar = "".join([n[0] for n in new_name.split() if n]).upper()[:2] or target_user.get("avatar", "U")
+        updated_user = {
+            **target_user,
+            "name": new_name,
+            "email": new_email,
+            "department": new_dept,
+            "position": new_pos,
+            "avatar": avatar,
+        }
+        if target_key and target_key != new_email:
+            users.pop(target_key, None)
+        db.add_user(new_email, updated_user)
+        return jsonify({"success": True, "user": updated_user}), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
 # --- EMPLOYEES ENDPOINTS ---
 @app.route('/api/employees', methods=['GET', 'POST'])
 def employees():

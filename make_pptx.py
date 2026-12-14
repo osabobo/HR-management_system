@@ -441,7 +441,7 @@ for i, (role, desc, col) in enumerate(roles):
 # Demo accounts
 add_text(s, "Demo Accounts", 6.8, 3.2, 6.0, 0.4, font_size=16, bold=True, color=C_PRIMARY)
 accounts = [
-    ("admin@hrms.ng", "Administrator", "U001 — Chukwuemeka Nwosu"),
+    ("admin@hrms.ng", "Administrator", "U001 — Bashar Attahiru"),
     ("hr@hrms.ng",    "HR Manager",    "U002 — Fatima Al-Amin"),
     ("emp@hrms.ng",   "Employee",      "U003 — Adaeze Okonkwo"),
 ]
